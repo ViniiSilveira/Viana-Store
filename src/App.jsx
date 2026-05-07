@@ -4,26 +4,18 @@ import { Produtos } from './components/Produtos';
 import { products } from './data/produtos';
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import { Carrinho } from "./components/Carrinho";
-import AOS from 'aos';
-import 'aos/dist/aos.css'; 
-
+import { GameModal } from "./components/GameModal";
 import './App.css';
 
 export default function App() {
   const [search, setSearch] = useState('');
   const [activeTab, setActiveTab] = useState('dash');
   const [carrinho, setCarrinho] = useState([]);
+  const [selectedGame, setSelectedGame] = useState(null)
 
   function adicionarAoCarrinho(produto) {
     setCarrinho(prev => [...prev, produto]);
   }
-
-  useEffect(() => {
-    AOS.init({
-      duration: 500,
-      once: true,
-    });
-  }, []);
 
   const filteredProducts = products
     .filter(p => activeTab === 'dash' || p.category.toLowerCase() === activeTab.toLowerCase())
@@ -76,6 +68,7 @@ export default function App() {
                     Image={p.Image}
                     category={p.category}
                     adicionarAoCarrinho={adicionarAoCarrinho}
+                    onPlay={() => setSelectedGame(p)}
                   />
                 </div>
               ))
@@ -84,6 +77,12 @@ export default function App() {
             )}
           </div>
         </main>
+        {selectedGame && (
+        <GameModal
+          game={selectedGame}
+          onClose={() => setSelectedGame(null)}
+        />
+      )}
       </div>
     );
   }

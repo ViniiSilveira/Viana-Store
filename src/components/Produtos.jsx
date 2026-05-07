@@ -1,9 +1,9 @@
 import './Produtos.css';
 import { ShoppingBag } from 'lucide-react';
 
-export function Produtos({ title, preco, Image, category, adicionarAoCarrinho }) {
+export function Produtos({ title, preco, Image, category, adicionarAoCarrinho, onPlay }) {
   return (
-    <div className="viana-card-container">
+    <div className="viana-card-container" onClick={onPlay}>
       <div className="card-img-container">
         <img src={Image} alt={title} className='produto-img' />
       </div>
