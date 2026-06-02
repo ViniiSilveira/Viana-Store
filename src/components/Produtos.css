@@ -9,7 +9,10 @@
 
 .viana-card-container:hover {
   border-color: #b22222;
+  transition: border-color 0.2s ease;
 }
+
+
 
 .produto-img {
   width: 275px;
