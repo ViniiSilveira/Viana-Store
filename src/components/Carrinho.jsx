@@ -1,6 +1,6 @@
 import "./Carrinho.css";
-export function Carrinho({ carrinho, setCarrinho }) {
 
+export function Carrinho({ carrinho, setCarrinho }) {
   function removerItem(index) {
     const novoCarrinho = carrinho.filter((_, i) => i !== index);
     setCarrinho(novoCarrinho);
@@ -14,6 +14,12 @@ export function Carrinho({ carrinho, setCarrinho }) {
   }
 
   const total = calcularTotal();
+  const mensagem = encodeURIComponent(
+    `Olá! Gostaria de finalizar a compra dos seguintes itens:\n` +
+    carrinho.map(item => `- ${item.title}: R$ ${item.preco}`).join('\n') +
+    `\n\nTotal: R$ ${total.toFixed(2).replace('.', ',')}`
+  );
+   const linkWhatsApp = `https://wa.me/5515996722201?text=${mensagem}`;
 
   return (
     <div className="carrinho-container-page">
@@ -41,6 +47,14 @@ export function Carrinho({ carrinho, setCarrinho }) {
           <h2 className="total">
             Total: R$ {total.toFixed(2).replace('.', ',')}
           </h2>
+          <a 
+            href={linkWhatsApp} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="btn-finalizar"
+          >
+            Finalizar Compra via WhatsApp
+          </a>
         </>
       )}
     </div>
