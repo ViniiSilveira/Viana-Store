@@ -19,7 +19,7 @@ export function Carrinho({ carrinho, setCarrinho }) {
     carrinho.map(item => `- ${item.title}: R$ ${item.preco}`).join('\n') +
     `\n\nTotal: R$ ${total.toFixed(2).replace('.', ',')}`
   );
-   const linkWhatsApp = `https://wa.me/5515996722201?text=${mensagem}`;
+   const linkWhatsApp = `https://wa.me/55159967676767?text=${mensagem}`;
 
   return (
     <div className="carrinho-container-page">

@@ -134,7 +134,7 @@ export default function App() {
                   <div className="h1-home">
                     {search
                       ? `Resultados para: ${search}`
-                      : 'Em Alta!'}
+                      : ''}
                   </div>
 
                   <div className="products-container">
